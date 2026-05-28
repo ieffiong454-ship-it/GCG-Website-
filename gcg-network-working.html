@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultmessages='false' b:layoutsVersion='3' b:responsive='true' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover' name='viewport'/>
+  <title>GCG Network</title>
+  
+  <b:skin><![CDATA[
+    body { margin: 0; padding: 0; background-color: #000000; overflow: hidden; }
+    #navbar-iframe, .navbar { display: none !important; }
+  ]]></b:skin>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; background: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    #root { width: 100%; height: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; background: #000; }
+    .header { height: 60px; background: rgba(0,0,0,0.95); border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; z-index: 100; flex-shrink: 0; }
+    .logo { font-weight: 700; font-size: 18px; color: #fff; cursor: pointer; user-select: none; }
+    .logo span { color: #ffbd03; }
+    .header-right { display: flex; gap: 12px; align-items: center; }
+    .icon-btn { background: none; border: none; color: #fff; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .avatar { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fe2c55; cursor: pointer; object-fit: cover; }
+    .body { flex: 1; overflow: hidden; display: flex; position: relative; }
+    .page { width: 100%; height: 100%; display: none; position: absolute; top: 0; left: 0; }
+    .page.active { display: flex; }
+    .feed-page { overflow-y: auto; flex-direction: column; }
+    .video-item { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; background: #000; flex-shrink: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+    video { width: 100%; height: 100%; object-fit: cover; }
+    .form-page { padding: 20px; overflow-y: auto; }
+    .form-page h2 { font-size: 24px; margin-bottom: 16px; }
+    .form-page p { color: #aaa; font-size: 14px; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; color: #aaa; margin-bottom: 6px; text-transform: uppercase; }
+    .form-group input { width: 100%; background: #121212; border: 1px solid #333; padding: 12px; color: #fff; border-radius: 6px; font-size: 14px; }
+    .form-group input::placeholder { color: #666; }
+    .btn { width: 100%; background: #fe2c55; color: #fff; border: none; padding: 12px; font-weight: 600; border-radius: 6px; cursor: pointer; font-size: 14px; margin-bottom: 12px; }
+    .btn:active { opacity: 0.8; }
+    .btn.secondary { background: #222; }
+    .btn.gold { background: #ffbd03; color: #000; }
+    .footer { height: 65px; background: rgba(0,0,0,0.95); border-top: 1px solid #222; display: flex; justify-content: space-around; align-items: center; z-index: 100; flex-shrink: 0; }
+    .nav-btn { flex: 1; height: 65px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: #aaa; font-size: 11px; gap: 4px; user-select: none; }
+    .nav-btn.active { color: #fff; }
+    .nav-btn.gold.active { color: #ffbd03; }
+    .nav-btn svg { width: 22px; height: 22px; fill: currentColor; }
+    .status { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+    .spinner { width: 32px; height: 32px; border: 2px solid rgba(255,255,255,0.1); border-top-color: #fe2c55; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .modal { display: none; position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #121212; border-left: 4px solid #fe2c55; padding: 12px 20px; border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); z-index: 1000; font-size: 13px; max-width: 90%; white-space: nowrap; }
+    .profile-header { display: flex; gap: 16px; margin-bottom: 24px; }
+    .profile-avatar { position: relative; }
+    .profile-avatar img { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #fe2c55; object-fit: cover; }
+    .edit-btn { position: absolute; bottom: 0; right: 0; background: #fe2c55; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #000; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .edit-btn svg { width: 16px; height: 16px; fill: #fff; }
+    .profile-info h2 { font-size: 20px; margin: 0; }
+    .bio { font-size: 13px; color: #aaa; margin-top: 4px; cursor: pointer; }
+    .bio:hover { color: #fe2c55; }
+    .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+    .stat { background: #121212; padding: 16px; border-radius: 8px; border: 1px solid #222; }
+    .stat-label { font-size: 12px; color: #aaa; text-transform: uppercase; }
+    .stat-value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+    h3 { font-size: 16px; font-weight: 600; margin: 20px 0 12px 0; }
+    hr { border: none; border-top: 1px solid #222; margin: 20px 0; }
+  </style>
+</head>
+<body>
+
+<b:section id='main' maxwidgets='1' showaddelement='false'>
+  <b:widget id='Blog1' locked='true' type='Blog'>
+    <b:includable id='main' var='top'></b:includable>
+  </b:widget>
+</b:section>
+
+<div id='root'>
+  <div class='header'>
+    <div class='logo' onclick='showPage("feed")'>▲ GCG<span>Network</span></div>
+    <div class='header-right'>
+      <button class='icon-btn' onclick='showPage("prayer")'>🔔</button>
+      <img class='avatar' id='headerAvatar' src='https://testing-assets.esb.is/avatar.png' onclick='showPage("profile")' alt='Profile'/>
+    </div>
+  </div>
+
+  <div class='body'>
+    <div class='page feed-page active' id='feed'>
+      <div class='status'><div class='spinner'></div><p style='color:#aaa;'>Loading videos...</p></div>
+    </div>
+
+    <div class='page feed-page' id='prayer'>
+      <div class='status'><div class='spinner'></div><p style='color:#ffbd03;'>Loading prayers...</p></div>
+    </div>
+
+    <div class='page form-page' id='auth'>
+      <h2>Join Gateway</h2>
+      <p>Access your creator dashboard</p>
+      <div class='form-group'>
+        <label>Email</label>
+        <input type='email' id='authEmail' placeholder='email@domain.com'/>
+      </div>
+      <div class='form-group'>
+        <label>Password</label>
+        <input type='password' id='authPass' placeholder='6+ characters'/>
+      </div>
+      <button class='btn' onclick='signIn()'>Log In</button>
+      <button class='btn secondary' onclick='signUp()'>Create Account</button>
+    </div>
+
+    <div class='page form-page' id='profile'>
+      <div id='profileGuest' style='text-align:center;padding:40px 20px;'>
+        <p style='color:#aaa;margin-bottom:20px;'>Sign in to view profile</p>
+        <button class='btn' onclick='showPage("auth")'>Sign In</button>
+      </div>
+
+      <div id='profileUser' style='display:none;'>
+        <div class='profile-header'>
+          <div class='profile-avatar'>
+            <img id='profileAvatar' src='https://testing-assets.esb.is/avatar.png' alt='Avatar'/>
+            <button class='edit-btn' onclick='uploadPicture()' title='Change picture'>
+              <svg viewBox='0 0 24 24'><path d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z'/><path d='M20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/></svg>
+            </button>
+            <input type='file' id='picFile' accept='image/*' style='display:none;' onchange='handlePicUpload()'/>
+          </div>
+          <div>
+            <h2 id='profileUsername'>@user</h2>
+            <p class='bio' id='bioText' onclick='editBio()'>Click to add bio</p>
+            <button class='btn secondary' style='width:auto;padding:4px 12px;font-size:11px;margin-top:4px;' onclick='logOut()'>Logout</button>
+          </div>
+        </div>
+
+        <hr/>
+
+        <div id='bioEditor' style='display:none;background:#121212;padding:16px;border-radius:8px;margin-bottom:16px;'>
+          <label style='display:block;font-size:12px;color:#aaa;margin-bottom:8px;'>Bio</label>
+          <textarea id='bioInput' style='width:100%;background:#1a1a1a;border:1px solid #333;padding:12px;color:#fff;border-radius:6px;min-height:80px;margin-bottom:8px;'></textarea>
+          <button class='btn' style='margin:0;margin-bottom:8px;padding:8px;' onclick='saveBio()'>Save</button>
+          <button class='btn secondary' style='margin:0;padding:8px;' onclick='closeBio()'>Cancel</button>
+        </div>
+
+        <h3>Stats</h3>
+        <div class='profile-stats'>
+          <div class='stat'><div class='stat-label'>Followers</div><div class='stat-value' id='statFollowers'>0</div></div>
+          <div class='stat'><div class='stat-label'>Likes</div><div class='stat-value' id='statLikes'>0</div></div>
+          <div class='stat'><div class='stat-label'>Comments</div><div class='stat-value' id='statComments'>0</div></div>
+          <div class='stat'><div class='stat-label'>Shares</div><div class='stat-value' id='statShares'>0</div></div>
+        </div>
+
+        <div class='stat' style='background:linear-gradient(145deg,#121212,#151915);border-left:3px solid #2cf3fe;'>
+          <div class='stat-label'>Balance</div>
+          <div class='stat-value' style='color:#2cf3fe;' id='balanceText'>$0.00</div>
+          <button class='btn gold' style='margin-top:12px;padding:8px;font-size:12px;' onclick='withdraw()'>Withdraw</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class='footer'>
+    <div class='nav-btn active' onclick='showPage("feed")'>
+      <svg viewBox='0 0 24 24'><path d='M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z'/></svg>
+      <span>Home</span>
+    </div>
+    <div class='nav-btn gold' onclick='showPage("prayer")'>
+      <svg viewBox='0 0 24 24'><path d='M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 16h2v2h-2zm0-6h2v4h-2z'/></svg>
+      <span>Prayer</span>
+    </div>
+    <div class='nav-btn' onclick='showPage("profile")'>
+      <svg viewBox='0 0 24 24'><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>
+      <span>Profile</span>
+    </div>
+  </div>
+
+  <div class='modal' id='notice'></div>
+</div>
+
+<script src='https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js'></script>
+<script src='https://www.gstatic.com/firebasejs/9.17.1/firebase-auth.js'></script>
+<script src='https://www.gstatic.com/firebasejs/9.17.1/firebase-database.js'></script>
+
+<script><![CDATA[
+var firebaseConfig = {
+  apiKey: "AIzaSyBst92IOD9qnVdol0AbbGjGGYOHIRQjEeY",
+  authDomain: "earningzoneglobal.firebaseapp.com",
+  databaseURL: "https://earningzoneglobal-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "earningzoneglobal",
+  storageBucket: "earningzoneglobal.firebasestorage.app",
+  messagingSenderId: "309863015217",
+  appId: "1:309863015217:web:4990907e3546e07a60c610"
+};
+
+var auth, db;
+var user = null;
+var profile = null;
+var videoCount = 0;
+
+firebase.initializeApp(firebaseConfig);
+auth = firebase.auth();
+db = firebase.database();
+
+auth.onAuthStateChanged(function(u) {
+  if (u) {
+    user = u;
+    db.ref('users/' + u.uid).once('value').then(function(snap) {
+      if (snap.exists()) {
+        profile = snap.val();
+      } else {
+        var name = u.email.split('@')[0];
+        profile = {
+          uid: u.uid,
+          username: name,
+          email: u.email,
+          bio: 'Creator',
+          profileImage: 'https://testing-assets.esb.is/avatar.png',
+          balance: 0,
+          followers: 0,
+          likesReceived: 0,
+          sharesReceived: 0,
+          commentsReceived: 0,
+          totalWatchTime: 0
+        };
+        db.ref('users/' + u.uid).set(profile);
+      }
+      refreshUI();
+    });
+  } else {
+    user = null;
+    profile = null;
+    refreshUI();
+  }
+});
+
+function refreshUI() {
+  if (user && profile) {
+    document.getElementById('profileGuest').style.display = 'none';
+    document.getElementById('profileUser').style.display = 'block';
+    document.getElementById('profileUsername').textContent = '@' + profile.username;
+    document.getElementById('bioText').textContent = profile.bio || 'Click to add bio';
+    document.getElementById('profileAvatar').src = profile.profileImage;
+    document.getElementById('headerAvatar').src = profile.profileImage;
+    document.getElementById('statFollowers').textContent = profile.followers || 0;
+    document.getElementById('statLikes').textContent = profile.likesReceived || 0;
+    document.getElementById('statComments').textContent = profile.commentsReceived || 0;
+    document.getElementById('statShares').textContent = profile.sharesReceived || 0;
+    document.getElementById('balanceText').textContent = '$' + (profile.balance || 0).toFixed(2);
+  } else {
+    document.getElementById('profileGuest').style.display = 'block';
+    document.getElementById('profileUser').style.display = 'none';
+    document.getElementById('headerAvatar').src = 'https://testing-assets.esb.is/avatar.png';
+  }
+}
+
+function showPage(name) {
+  var pages = document.querySelectorAll('.page');
+  pages.forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById(name).classList.add('active');
+  
+  var navs = document.querySelectorAll('.nav-btn');
+  navs.forEach(function(n) { n.classList.remove('active'); });
+  
+  if (name === 'feed') {
+    navs[0].classList.add('active');
+    if (user) loadVideos('videos', 'feed');
+  } else if (name === 'prayer') {
+    navs[1].classList.add('active');
+    if (user) loadVideos('prayers', 'prayer');
+  } else if (name === 'profile') {
+    navs[2].classList.add('active');
+  } else if (name === 'auth') {
+    navs[0].classList.add('active');
+  }
+}
+
+function loadVideos(path, pageId) {
+  if (!user) {
+    document.getElementById(pageId).innerHTML = '<div class="status"><p style="color:#aaa;">Sign in to view</p><button class="btn" style="width:80%;max-width:300px;" onclick="showPage(\'auth\')">Sign In</button></div>';
+    return;
+  }
+  
+  var page = document.getElementById(pageId);
+  page.innerHTML = '<div class="status"><div class="spinner"></div><p style="color:#aaa;">Loading...</p></div>';
+  
+  db.ref(path).once('value').then(function(snap) {
+    if (!snap.exists()) {
+      page.innerHTML = '<div class="status"><p style="color:#aaa;">No videos</p></div>';
+      return;
+    }
+    
+    page.innerHTML = '';
+    var vids = [];
+    snap.forEach(function(child) {
+      vids.unshift(child.val());
+    });
+    
+    vids.forEach(function(v, idx) {
+      if (!v.url) return;
+      
+      var item = document.createElement('div');
+      item.className = 'video-item';
+      item.innerHTML = '<video src="' + v.url + '" playsinline webkit-playsinline></video>';
+      page.appendChild(item);
+      
+      var video = item.querySelector('video');
+      video.addEventListener('ended', function() {
+        videoCount++;
+        if (videoCount >= 2) {
+          loadVideos(path, pageId);
+          videoCount = 0;
+        } else {
+          var next = item.nextElementSibling;
+          if (next && next.querySelector('video')) {
+            next.querySelector('video').play();
+          }
+        }
+      });
+      
+      item.addEventListener('click', function() {
+        if (video.paused) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      });
+    });
+  });
+}
+
+function signIn() {
+  var email = document.getElementById('authEmail').value;
+  var pass = document.getElementById('authPass').value;
+  if (!email || !pass) { alert('Fill all fields'); return; }
+  
+  auth.signInWithEmailAndPassword(email, pass).then(function() {
+    showMsg('Logged in!');
+    setTimeout(function() { showPage('profile'); }, 500);
+  }).catch(function(e) {
+    showMsg(e.message);
+  });
+}
+
+function signUp() {
+  var email = document.getElementById('authEmail').value;
+  var pass = document.getElementById('authPass').value;
+  if (!email || !pass) { alert('Fill all fields'); return; }
+  
+  auth.createUserWithEmailAndPassword(email, pass).then(function() {
+    showMsg('Account created!');
+    setTimeout(function() { showPage('profile'); }, 500);
+  }).catch(function(e) {
+    showMsg(e.message);
+  });
+}
+
+function logOut() {
+  auth.signOut().then(function() {
+    videoCount = 0;
+    showMsg('Logged out');
+  });
+}
+
+function uploadPicture() {
+  document.getElementById('picFile').click();
+}
+
+function handlePicUpload() {
+  var file = document.getElementById('picFile').files[0];
+  if (!file) return;
+  
+  showMsg('Uploading...');
+  
+  var fd = new FormData();
+  fd.append('file', file);
+  fd.append('upload_preset', 'gcg_profile_upload');
+  
+  fetch('https://api.cloudinary.com/v1_1/dpznw4z5z/image/upload', {
+    method: 'POST',
+    body: fd
+  }).then(function(r) {
+    return r.json();
+  }).then(function(data) {
+    profile.profileImage = data.secure_url;
+    db.ref('users/' + user.uid + '/profileImage').set(data.secure_url);
+    refreshUI();
+    showMsg('Picture updated!');
+    document.getElementById('picFile').value = '';
+  }).catch(function(e) {
+    showMsg('Upload error');
+  });
+}
+
+function editBio() {
+  document.getElementById('bioEditor').style.display = 'block';
+  document.getElementById('bioInput').value = profile.bio || '';
+  document.getElementById('bioInput').focus();
+}
+
+function saveBio() {
+  var bio = document.getElementById('bioInput').value.trim();
+  profile.bio = bio;
+  db.ref('users/' + user.uid + '/bio').set(bio);
+  document.getElementById('bioText').textContent = bio || 'Click to add bio';
+  document.getElementById('bioEditor').style.display = 'none';
+  showMsg('Bio saved!');
+}
+
+function closeBio() {
+  document.getElementById('bioEditor').style.display = 'none';
+}
+
+function withdraw() {
+  if (!profile || profile.balance < 10) {
+    showMsg('Min $10 to withdraw');
+    return;
+  }
+  showMsg('Withdrawal processing...');
+}
+
+function showMsg(msg) {
+  var notice = document.getElementById('notice');
+  notice.textContent = msg;
+  notice.style.display = 'block';
+  setTimeout(function() {
+    notice.style.display = 'none';
+  }, 3000);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  showPage('feed');
+});
+]]></script>
+
+</body>
+</html>
